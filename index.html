@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Glory Education Centre - Excellence in Learning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Green Primary Color Scheme */
+            --primary: #2e7d32; /* Rich forest green */
+            --primary-light: #4caf50; /* Vibrant green */
+            --primary-lighter: #81c784; /* Light green */
+            --primary-dark: #1b5e20; /* Dark green */
+            --secondary: #ff9800; /* Orange accent */
+            --secondary-light: #ffb74d;
+            --secondary-dark: #f57c00;
+            --accent: #2196f3; /* Blue accent */
+            --accent-light: #64b5f6;
+            --dark: #263238; /* Dark blue-gray */
+            --darker: #1a2327;
+            --light: #f8f9fa;
+            --gray: #607d8b;
+            --gray-light: #cfd8dc;
+            --transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --radius: 8px;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+            background-color: var(--darker);
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Roboto Slab', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .page-container {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            min-height: 100vh;
+        }
+
+        .page-container.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 clamp(15px, 4vw, 40px);
+        }
+
+        section {
+            padding: clamp(50px, 8vw, 100px) 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: clamp(40px, 6vw, 80px);
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: white;
+            display: inline-block;
+            position: relative;
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+            padding: 0 10px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: clamp(60px, 15vw, 100px);
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .section-title p {
+            color: #aaa;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            max-width: 600px;
+            margin: 30px auto 0;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: clamp(12px, 3vw, 16px) clamp(20px, 4vw, 36px);
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            white-space: nowrap;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.4);
+        }
+
+        .btn:hover:before {
+            opacity: 1;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .btn-secondary:before {
+            background: linear-gradient(135deg, var(--secondary-light), var(--secondary));
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Header & Navigation - Green Theme */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: clamp(12px, 3vw, 20px) 0;
+            transition: var(--transition);
+            background: rgba(26, 35, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(76, 175, 80, 0.1);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            z-index: 1002;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            width: clamp(40px, 10vw, 60px);
+            height: clamp(40px, 10vw, 60px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.4rem, 3.5vw, 2rem);
+            margin-right: clamp(8px, 2vw, 15px);
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.6);
+        }
+
+        .logo-text {
+            font-family: 'Roboto Slab', serif;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: 700;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: clamp(15px, 3vw, 40px);
+            position: relative;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+            font-size: clamp(0.9rem, 2vw, 1.05rem);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: white;
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--primary-light);
+        }
+
+        /* Background Slideshow - Green Overlay */
+        .slideshow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .slideshow-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slideshow-slide.active {
+            opacity: 1;
+        }
+
+        .slideshow-slide:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26, 35, 39, 0.85) 0%, rgba(38, 50, 56, 0.7) 100%);
+        }
+
+        /* Home Page - Green Theme */
+        #home-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: clamp(80px, 15vw, 120px);
+        }
+
+        .hero {
+            width: 100%;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 7vw, 4rem);
+            margin-bottom: clamp(15px, 4vw, 25px);
+            animation: fadeInUp 1s ease;
+            background: linear-gradient(to right, white, var(--gray-light));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            margin-bottom: clamp(25px, 5vw, 40px);
+            animation: fadeInUp 1s ease 0.3s both;
+            color: #ccc;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .hero-btns {
+            animation: fadeInUp 1s ease 0.6s both;
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(10px, 3vw, 20px);
+        }
+
+        .hero-btns .btn {
+            margin: 0;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.05);
+            animation: float 8s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .floating-shape:nth-child(1) {
+            width: clamp(60px, 20vw, 100px);
+            height: clamp(60px, 20vw, 100px);
+            top: 20%;
+            left: 5%;
+            animation-delay: 0s;
+            background: rgba(76, 175, 80, 0.08);
+        }
+
+        .floating-shape:nth-child(2) {
+            width: clamp(80px, 25vw, 150px);
+            height: clamp(80px, 25vw, 150px);
+            top: 60%;
+            right: 5%;
+            animation-delay: 2s;
+            background: rgba(46, 125, 50, 0.08);
+        }
+
+        .floating-shape:nth-child(3) {
+            width: clamp(40px, 15vw, 80px);
+            height: clamp(40px, 15vw, 80px);
+            bottom: 30%;
+            left: 10%;
+            animation-delay: 4s;
+            background: rgba(129, 199, 132, 0.08);
+        }
+
+        /* Quick Links Section - Green Cards */
+        .quick-links {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(76, 175, 80, 0.05);
+            border-bottom: 1px solid rgba(76, 175, 80, 0.05);
+        }
+
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: clamp(20px, 4vw, 30px);
+            margin-top: 40px;
+        }
+
+        .quick-link-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: clamp(30px, 6vw, 50px) clamp(20px, 4vw, 30px);
+            cursor: pointer;
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(46, 125, 50, 0.2);
+            background: rgba(76, 175, 80, 0.08);
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+
+        .quick-link-icon {
+            width: clamp(60px, 15vw, 90px);
+            height: clamp(60px, 15vw, 90px);
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin: 0 auto clamp(20px, 4vw, 30px);
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .quick-link-card:hover .quick-link-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            transform: rotateY(180deg) scale(1.1);
+            box-shadow: 0 15px 30px rgba(255, 152, 0, 0.4);
+        }
+
+        .quick-link-card h3 {
+            color: white;
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+
+        .quick-link-card p {
+            color: #aaa;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+        }
+
+        /* Stats Section - Green Gradient */
+        .stats {
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.9), rgba(76, 175, 80, 0.7));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+            gap: clamp(20px, 4vw, 40px);
+        }
+
+        .stat-item {
+            padding: clamp(25px, 5vw, 40px) 20px;
+            position: relative;
+        }
+
+        .stat-item:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item:last-child:after {
+            display: none;
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            text-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .stat-item h4 {
+            color: white;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+        }
+
+        /* About Page - Green Theme */
+        #about-page {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .about-hero {
+            padding: clamp(120px, 20vw, 180px) 0 clamp(60px, 10vw, 100px);
+            color: white;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.85), rgba(76, 175, 80, 0.9));
+        }
+
+        .about-hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: clamp(15px, 3vw, 20px);
+            background: linear-gradient(to right, white, #ddd);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .about-hero p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: #ccc;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(30px, 6vw, 60px);
+            margin-bottom: clamp(40px, 8vw, 80px);
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-img:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1), rgba(76, 175, 80, 0.1));
+            pointer-events: none;
+        }
+
+        .about-text {
+            width: 100%;
+            color: white;
+        }
+
+        .about-text h3 {
+            color: white;
+            font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+            margin-bottom: clamp(15px, 3vw, 25px);
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-text p {
+            color: #ccc;
+            margin-bottom: clamp(15px, 3vw, 20px);
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            line-height: 1.6;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: clamp(25px, 5vw, 40px);
+            margin-top: clamp(40px, 8vw, 80px);
+        }
+
+        .mission-card, .vision-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: clamp(30px, 6vw, 50px);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(46, 125, 50, 0.2);
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+
+        .mission-card:before, .vision-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--primary-light));
+        }
+
+        .mission-card:after, .vision-card:after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--secondary-light));
+        }
+
+        .mission-card h3, .vision-card h3 {
+            color: white;
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+            margin-bottom: clamp(15px, 3vw, 25px);
+        }
+
+        .mission-card p, .vision-card p {
+            color: #aaa;
+            line-height: 1.6;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        /* Programs Page - Green Theme */
+        #programs-page {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .programs-hero {
+            padding: clamp(120px, 20vw, 180px) 0 clamp(60px, 10vw, 100px);
+            color: white;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.85), rgba(255, 183, 77, 0.9));
+        }
+
+        .programs-hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: clamp(15px, 3vw, 20px);
+            background: linear-gradient(to right, white, #ddd);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .program-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: clamp(25px, 5vw, 40px);
+        }
+
+        .program-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .program-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 30px 60px rgba(46, 125, 50, 0.2);
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+
+        .program-img {
+            height: clamp(180px, 40vw, 250px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .program-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .program-card:hover .program-img img {
+            transform: scale(1.1);
+        }
+
+        .program-content {
+            padding: clamp(20px, 4vw, 35px);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .program-content h3 {
+            color: white;
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+
+        .program-content h3 span {
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .program-details {
+            margin-top: clamp(10px, 2vw, 15px);
+            flex-grow: 1;
+        }
+
+        .program-details ul {
+            list-style: none;
+            margin-bottom: clamp(20px, 4vw, 30px);
+        }
+
+        .program-details li {
+            margin-bottom: clamp(8px, 1.5vw, 12px);
+            position: relative;
+            padding-left: clamp(20px, 4vw, 30px);
+            color: #ccc;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+        }
+
+        .program-details li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+        }
+
+        /* Curriculum Page - Green Theme */
+        #curriculum-page {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .curriculum-hero {
+            padding: clamp(120px, 20vw, 180px) 0 clamp(60px, 10vw, 100px);
+            color: white;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.85), rgba(100, 181, 246, 0.9));
+        }
+
+        .curriculum-hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: clamp(15px, 3vw, 20px);
+            background: linear-gradient(to right, white, #ddd);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .curriculum-selector {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(10px, 2vw, 20px);
+            margin-bottom: clamp(40px, 8vw, 60px);
+            align-items: center;
+        }
+
+        .curriculum-tab {
+            padding: clamp(14px, 3vw, 18px) clamp(25px, 6vw, 40px);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #ccc;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            backdrop-filter: blur(5px);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .curriculum-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3);
+        }
+
+        .curriculum-tab:hover:not(.active) {
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .curriculum-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            padding: clamp(30px, 6vw, 60px);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .curriculum-content.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .curriculum-content h2 {
+            color: white;
+            font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+            margin-bottom: clamp(15px, 3vw, 25px);
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .curriculum-content p {
+            color: #ccc;
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            line-height: 1.6;
+            margin-bottom: clamp(25px, 5vw, 40px);
+        }
+
+        .curriculum-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(20px, 4vw, 30px);
+            margin-top: clamp(30px, 6vw, 50px);
+        }
+
+        .curriculum-feature {
+            padding: clamp(25px, 5vw, 40px) clamp(20px, 4vw, 30px);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+        }
+
+        .curriculum-feature:hover {
+            transform: translateY(-15px);
+            background: rgba(76, 175, 80, 0.08);
+            border-color: rgba(76, 175, 80, 0.3);
+            box-shadow: 0 20px 40px rgba(46, 125, 50, 0.1);
+        }
+
+        .curriculum-feature i {
+            font-size: clamp(2rem, 6vw, 3rem);
+            margin-bottom: clamp(15px, 3vw, 25px);
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .curriculum-feature h4 {
+            color: white;
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+
+        .curriculum-feature p {
+            color: #aaa;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            margin-bottom: 0;
+        }
+
+        /* News Page - Green Theme */
+        #news-page {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .news-hero {
+            padding: clamp(120px, 20vw, 180px) 0 clamp(60px, 10vw, 100px);
+            color: white;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(103, 58, 183, 0.85), rgba(171, 71, 188, 0.9));
+        }
+
+        .news-hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: clamp(15px, 3vw, 20px);
+            background: linear-gradient(to right, white, #ddd);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+            gap: clamp(25px, 5vw, 40px);
+        }
+
+        .news-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .news-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(46, 125, 50, 0.2);
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+
+        .news-img {
+            height: clamp(180px, 40vw, 250px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .news-card:hover .news-img img {
+            transform: scale(1.1);
+        }
+
+        .news-content {
+            padding: clamp(20px, 4vw, 35px);
+        }
+
+        .news-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: clamp(15px, 3vw, 20px);
+            color: #aaa;
+            font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+        }
+
+        .news-meta span {
+            display: flex;
+            align-items: center;
+        }
+
+        .news-meta i {
+            margin-right: 8px;
+            color: var(--primary-light);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .news-content h3 {
+            color: white;
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            margin-bottom: clamp(15px, 3vw, 20px);
+            line-height: 1.3;
+        }
+
+        .news-content p {
+            color: #ccc;
+            margin-bottom: clamp(20px, 4vw, 25px);
+            line-height: 1.5;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+        }
+
+        /* Contact Page - Green Theme */
+        #contact-page {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .contact-hero {
+            padding: clamp(120px, 20vw, 180px) 0 clamp(60px, 10vw, 100px);
+            color: white;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.85), rgba(76, 175, 80, 0.9));
+        }
+
+        .contact-hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: clamp(15px, 3vw, 20px);
+            background: linear-gradient(to right, white, #ddd);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(40px, 8vw, 60px);
+        }
+
+        .contact-info {
+            padding: clamp(30px, 6vw, 50px);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-info h3 {
+            color: white;
+            font-size: clamp(1.5rem, 4.5vw, 2rem);
+            margin-bottom: clamp(20px, 4vw, 30px);
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-info p {
+            color: #ccc;
+            margin-bottom: clamp(25px, 5vw, 40px);
+            line-height: 1.6;
+            font-size: clamp(0.95rem, 2.5vw, 1rem);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: clamp(20px, 4vw, 35px);
+        }
+
+        .contact-icon {
+            width: clamp(45px, 10vw, 60px);
+            height: clamp(45px, 10vw, 60px);
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-right: clamp(12px, 3vw, 20px);
+            flex-shrink: 0;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        .contact-item:hover .contact-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 15px 30px rgba(255, 152, 0, 0.4);
+        }
+
+        .contact-item h4 {
+            color: white;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            margin-bottom: 5px;
+        }
+
+        .contact-item p {
+            color: #aaa;
+            margin-bottom: 0;
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            line-height: 1.5;
+        }
+
+        .contact-form {
+            padding: clamp(30px, 6vw, 50px);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-form h3 {
+            color: white;
+            font-size: clamp(1.5rem, 4.5vw, 2rem);
+            margin-bottom: clamp(20px, 4vw, 30px);
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: clamp(14px, 3vw, 18px);
+            margin-bottom: clamp(18px, 4vw, 25px);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            border-radius: var(--radius);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .contact-form textarea {
+            height: clamp(140px, 30vw, 180px);
+            resize: vertical;
+        }
+
+        .contact-form select option {
+            background: var(--darker);
+        }
+
+        .map-container {
+            margin-top: clamp(50px, 10vw, 80px);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+        }
+
+        /* Footer - Green Theme */
+        footer {
+            background: rgba(20, 27, 31, 0.95);
+            color: white;
+            padding: clamp(60px, 12vw, 100px) 0 clamp(30px, 6vw, 50px);
+            margin-top: clamp(60px, 12vw, 100px);
+            border-top: 1px solid rgba(76, 175, 80, 0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(40px, 8vw, 60px);
+            margin-bottom: clamp(40px, 8vw, 60px);
+        }
+
+        .footer-logo {
+            font-family: 'Roboto Slab', serif;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: clamp(15px, 3vw, 25px);
+            color: white;
+        }
+
+        .footer-logo span {
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-about p {
+            color: #aaa;
+            margin-bottom: clamp(20px, 4vw, 30px);
+            line-height: 1.6;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .footer-links h4,
+        .footer-newsletter h4 {
+            margin-bottom: clamp(20px, 4vw, 30px);
+            color: white;
+            position: relative;
+            padding-bottom: clamp(10px, 2vw, 15px);
+            font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+        }
+
+        .footer-links h4:after,
+        .footer-newsletter h4:after {
+            content: '';
+            position: absolute;
+            width: clamp(40px, 10vw, 60px);
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-light), var(--primary-lighter));
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            padding-left: 10px;
+        }
+
+        .footer-newsletter p {
+            color: #aaa;
+            margin-bottom: clamp(20px, 4vw, 30px);
+            line-height: 1.6;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .footer-newsletter form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+        }
+
+        .footer-newsletter input {
+            width: 100%;
+            padding: clamp(14px, 3vw, 18px);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .footer-newsletter button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            padding: clamp(14px, 3vw, 18px);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            font-weight: 600;
+        }
+
+        .footer-newsletter button:hover {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: clamp(30px, 6vw, 50px);
+            border-top: 1px solid rgba(76, 175, 80, 0.1);
+            color: #777;
+            font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+        }
+
+        .social-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: clamp(20px, 4vw, 30px);
+        }
+
+        .social-icon {
+            width: clamp(40px, 10vw, 50px);
+            height: clamp(40px, 10vw, 50px);
+            background: rgba(255, 255, 255, 0.05);
+            color: #aaa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid rgba(76, 175, 80, 0.1);
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            transform: translateY(-8px);
+            border-color: transparent;
+            box-shadow: 0 10px 20px rgba(46, 125, 50, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        /* Media Queries for Enhanced Mobile Experience */
+        @media screen and (max-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+        }
+
+        @media screen and (max-width: 992px) {
+            .container {
+                padding: 0 25px;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 400px;
+                height: 100vh;
+                background: rgba(26, 35, 39, 0.98);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 100px 40px 40px;
+                transition: var(--transition);
+                z-index: 999;
+                backdrop-filter: blur(20px);
+                border-left: 1px solid rgba(76, 175, 80, 0.1);
+                -webkit-backdrop-filter: blur(20px);
+                overflow-y: auto;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 0 0 25px 0;
+                width: 100%;
+            }
+
+            .nav-links a {
+                color: white;
+                font-size: 1.2rem;
+                padding: 12px 0;
+                display: block;
+                width: 100%;
+                border-bottom: 1px solid rgba(76, 175, 80, 0.1);
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                border-bottom-color: var(--primary-light);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .stat-item:after {
+                display: none;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+            }
+            
+            .hero-btns .btn {
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-newsletter form {
+                flex-direction: column;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stat-item:nth-child(2n):after {
+                display: none;
+            }
+            
+            .stat-item {
+                padding: 30px 15px;
+            }
+        }
+
+        @media screen and (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-item {
+                padding: 25px 15px;
+            }
+            
+            .stat-item:after {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: clamp(1.8rem, 6vw, 2.2rem);
+            }
+            
+            .hero p {
+                font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+            }
+            
+            .section-title h2 {
+                font-size: clamp(1.8rem, 5vw, 2.2rem);
+            }
+            
+            .nav-links {
+                width: 85%;
+                padding: 90px 25px 30px;
+            }
+            
+            .nav-links a {
+                font-size: 1.1rem;
+            }
+            
+            .mobile-menu-btn {
+                font-size: 1.6rem;
+            }
+            
+            .logo-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.6rem;
+            }
+            
+            .logo-text {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media screen and (max-width: 375px) {
+            .container {
+                padding: 0 12px;
+            }
+            
+            .quick-links-grid,
+            .program-cards,
+            .news-grid,
+            .curriculum-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-btns .btn {
+                padding: 14px 20px;
+                font-size: 0.95rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .btn:hover,
+            .quick-link-card:hover,
+            .program-card:hover,
+            .news-card:hover,
+            .curriculum-feature:hover,
+            .mission-card:hover,
+            .vision-card:hover,
+            .contact-item:hover .contact-icon,
+            .social-icon:hover {
+                transform: none;
+            }
+            
+            .btn:active,
+            .quick-link-card:active,
+            .program-card:active,
+            .news-card:active {
+                transform: scale(0.98);
+            }
+            
+            .quick-link-card:hover .quick-link-icon,
+            .contact-item:hover .contact-icon {
+                transform: none;
+            }
+            
+            .quick-link-card:active .quick-link-icon {
+                transform: rotateY(180deg) scale(1.1);
+            }
+            
+            .contact-item:active .contact-icon {
+                transform: rotate(15deg) scale(1.1);
+            }
+        }
+
+        /* High Contrast Mode Support */
+        @media (prefers-contrast: high) {
+            .btn,
+            .quick-link-card,
+            .program-card,
+            .news-card,
+            .curriculum-feature,
+            .mission-card,
+            .vision-card,
+            .contact-info,
+            .contact-form {
+                border: 2px solid var(--primary);
+            }
+            
+            .nav-links a.active {
+                font-weight: 800;
+            }
+        }
+
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            
+            .floating-shape,
+            .slideshow-slide,
+            .quick-link-icon,
+            .contact-icon,
+            .logo-icon {
+                animation: none;
+                transition: none;
+            }
+            
+            .page-container {
+                transition: none;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .slideshow-container,
+            .floating-shapes,
+            .mobile-menu-btn,
+            .social-icons,
+            .contact-form,
+            .btn {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            
+            header {
+                position: static !important;
+                background: white !important;
+                border-bottom: 2px solid black !important;
+            }
+            
+            .logo-text {
+                color: black !important;
+            }
+            
+            .logo-text span {
+                color: black !important;
+                -webkit-text-fill-color: black !important;
+            }
+            
+            .section-title h2 {
+                color: black !important;
+                -webkit-text-fill-color: black !important;
+            }
+            
+            .quick-link-card,
+            .program-card,
+            .news-card,
+            .curriculum-feature,
+            .mission-card,
+            .vision-card,
+            .contact-info {
+                background: white !important;
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+            }
+            
+            .quick-link-card h3,
+            .program-card h3,
+            .news-card h3,
+            .curriculum-feature h4,
+            .mission-card h3,
+            .vision-card h3,
+            .contact-info h3 {
+                color: black !important;
+            }
+            
+            .quick-link-card p,
+            .program-card p,
+            .news-card p,
+            .curriculum-feature p,
+            .mission-card p,
+            .vision-card p,
+            .contact-info p {
+                color: #333 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Slideshow -->
+    <div class="slideshow-container">
+        <div class="slideshow-slide active" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+        <div class="slideshow-slide" style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"></div>
+        <div class="slideshow-slide" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2022&q=80');"></div>
+        <div class="slideshow-slide" style="background-image: url('https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');"></div>
+        <div class="slideshow-slide" style="background-image: url('https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80');"></div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo" onclick="showPage('home'); return false;">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">Glory<span>Education</span></div>
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('home'); return false;" class="active">Home</a></li>
+                    <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+                    <li><a href="#" onclick="showPage('programs'); return false;">Programs</a></li>
+                    <li><a href="#" onclick="showPage('curriculum'); return false;">Curriculum</a></li>
+                    <li><a href="#" onclick="showPage('news'); return false;">News & Events</a></li>
+                    <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+                </ul>
+                
+                <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-container active">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Excellence in Education for a Brighter Future</h1>
+                    <p>At Glory Education Centre, we provide holistic learning experiences that nurture intellectual, social, and emotional growth, preparing students for success in an ever-changing world.</p>
+                    <div class="hero-btns">
+                        <a href="#" onclick="showPage('programs'); return false;" class="btn">Explore Programs</a>
+                        <a href="#" onclick="showPage('contact'); return false;" class="btn btn-secondary">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="floating-shapes">
+                <div class="floating-shape"></div>
+                <div class="floating-shape"></div>
+                <div class="floating-shape"></div>
+            </div>
+        </section>
+
+        <section class="quick-links">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Discover Glory Education</h2>
+                    <p>Explore our comprehensive educational offerings and facilities designed to nurture young minds</p>
+                </div>
+                
+                <div class="quick-links-grid">
+                    <div class="quick-link-card" onclick="showPage('about');" role="button" tabindex="0">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <h3>About Our School</h3>
+                        <p>Learn about our history, mission, vision, and educational philosophy that sets us apart.</p>
+                    </div>
+                    
+                    <div class="quick-link-card" onclick="showPage('programs');" role="button" tabindex="0">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Academic Programs</h3>
+                        <p>Explore our range of programs from early childhood to secondary education.</p>
+                    </div>
+                    
+                    <div class="quick-link-card" onclick="showPage('curriculum');" role="button" tabindex="0">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Our Curriculum</h3>
+                        <p>Discover our dual curriculum approach with Cambridge and National Curriculum.</p>
+                    </div>
+                    
+                    <div class="quick-link-card" onclick="showPage('news');" role="button" tabindex="0">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>News & Events</h3>
+                        <p>Stay updated with the latest happenings and events at our school.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Impact in Numbers</h2>
+                    <p>Years of excellence and commitment to quality education</p>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="18">0</div>
+                        <h4>Years of Excellence</h4>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="1200">0</div>
+                        <h4>Students Enrolled</h4>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="85">0</div>
+                        <h4>Certified Teachers</h4>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="98">0</div>
+                        <h4>Graduation Rate</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page-container">
+        <section class="about-hero">
+            <div class="container">
+                <h1>About Glory Education Centre</h1>
+                <p>Inspiring young minds since 2005 with a commitment to excellence in education</p>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Glory Education Centre campus with students">
+                    </div>
+                    <div class="about-text">
+                        <h3>Our Story</h3>
+                        <p>Glory Education Centre was founded in 2005 with a vision to provide quality education that empowers students to achieve their dreams and contribute positively to society. Over the years, we have grown into a premier institution known for academic excellence and holistic development.</p>
+                        <p>Our campus provides a nurturing environment where students can explore their interests, develop their talents, and build strong character foundations for future success. We believe in fostering a love for learning that lasts a lifetime.</p>
+                        <a href="#" onclick="showPage('contact'); return false;" class="btn">Schedule a Visit</a>
+                    </div>
+                </div>
+                
+                <div class="mission-vision">
+                    <div class="mission-card">
+                        <h3>Our Mission</h3>
+                        <p>To provide effective teaching and learning of academic, pastoral, and co-curricular programs using various learner-centered methods to suit the learning styles of students of all abilities in a secure and happy environment.</p>
+                    </div>
+                    
+                    <div class="vision-card">
+                        <h3>Our Vision</h3>
+                        <p>To be a leading center of excellence in the provision and promotion of quality education in Uganda, producing well-rounded individuals who are prepared to excel in a rapidly changing world.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Programs Page -->
+    <div id="programs-page" class="page-container">
+        <section class="programs-hero">
+            <div class="container">
+                <h1>Our Educational Programs</h1>
+                <p>Comprehensive learning pathways for every stage of development</p>
+            </div>
+        </section>
+
+        <section class="programs">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Academic Pathways</h2>
+                    <p>Tailored educational programs designed to meet the needs of every student</p>
+                </div>
+                
+                <div class="program-cards">
+                    <div class="program-card">
+                        <div class="program-img">
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Early childhood education classroom">
+                        </div>
+                        <div class="program-content">
+                            <h3><span>Early Childhood</span> Education</h3>
+                            <div class="program-details">
+                                <p>Our preschool program nurtures young minds through play-based learning, developing foundational skills in literacy, numeracy, and social interaction.</p>
+                                <ul>
+                                    <li>Ages 3-5 years</li>
+                                    <li>Play-based curriculum</li>
+                                    <li>Full-day and half-day options</li>
+                                    <li>Specialized early learning facilities</li>
+                                </ul>
+                            </div>
+                            <a href="#" onclick="showPage('contact'); return false;" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2022&q=80" alt="Primary school students learning">
+                        </div>
+                        <div class="program-content">
+                            <h3><span>Primary School</span> Program</h3>
+                            <div class="program-details">
+                                <p>A comprehensive curriculum that balances academic excellence with creative arts, physical education, and character development.</p>
+                                <ul>
+                                    <li>Grades 1-7</li>
+                                    <li>Dual curriculum (Cambridge & UNEB)</li>
+                                    <li>Specialized subject teachers</li>
+                                    <li>Co-curricular activities</li>
+                                </ul>
+                            </div>
+                            <a href="#" onclick="showPage('contact'); return false;" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-img">
+                            <img src="https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80" alt="Secondary school science lab">
+                        </div>
+                        <div class="program-content">
+                            <h3><span>Secondary School</span> Program</h3>
+                            <div class="program-details">
+                                <p>Rigorous academic preparation for national examinations with specialized streams in sciences, humanities, and business studies.</p>
+                                <ul>
+                                    <li>Grades 8-13</li>
+                                    <li>Science, Arts & Business streams</li>
+                                    <li>University preparation</li>
+                                    <li>Career guidance</li>
+                                </ul>
+                            </div>
+                            <a href="#" onclick="showPage('contact'); return false;" class="btn">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Curriculum Page -->
+    <div id="curriculum-page" class="page-container">
+        <section class="curriculum-hero">
+            <div class="container">
+                <h1>Our Curriculum</h1>
+                <p>Dual curriculum approach for global competitiveness</p>
+            </div>
+        </section>
+
+        <section class="curriculum">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Curriculum Options</h2>
+                    <p>Choose from our internationally recognized curriculum pathways</p>
+                </div>
+                
+                <div class="curriculum-selector">
+                    <div class="curriculum-tab active" data-curriculum="cambridge">Cambridge Curriculum</div>
+                    <div class="curriculum-tab" data-curriculum="uneb">Uganda National Curriculum (UNEB)</div>
+                    <div class="curriculum-tab" data-curriculum="blended">Blended Approach</div>
+                </div>
+                
+                <div id="cambridge-content" class="curriculum-content active">
+                    <h2>Cambridge International Curriculum</h2>
+                    <p>The Cambridge pathway helps students develop deep subject knowledge, conceptual understanding, and higher order thinking skills. Our Cambridge program is recognized by universities and employers worldwide, providing students with international opportunities and a competitive edge in the global market.</p>
+                    
+                    <div class="curriculum-features">
+                        <div class="curriculum-feature">
+                            <i class="fas fa-globe"></i>
+                            <h4>Global Recognition</h4>
+                            <p>Accepted by universities worldwide including the UK, US, Canada, Australia, and Europe.</p>
+                        </div>
+                        
+                        <div class="curriculum-feature">
+                            <i class="fas fa-brain"></i>
+                            <h4>Critical Thinking</h4>
+                            <p>Emphasis on developing analytical skills, problem-solving, and independent thinking.</p>
+                        </div>
+                        
+                        <div class="curriculum-feature">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Progressive Learning</h4>
+                            <p>Structured progression from Primary to Advanced levels with clear learning objectives.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="uneb-content" class="curriculum-content">
+                    <h2>Uganda National Curriculum (UNEB)</h2>
+                    <p>The Uganda National Examination Board curriculum provides a strong foundation in core subjects while incorporating local context and cultural relevance. It prepares students for national examinations and local university entrance, ensuring they are well-grounded in their cultural heritage while achieving academic excellence.</p>
+                    
+                    <div class="curriculum-features">
+                        <div class="curriculum-feature">
+                            <i class="fas fa-home"></i>
+                            <h4>Local Relevance</h4>
+                            <p>Curriculum designed with Ugandan context and cultural values integrated throughout.</p>
+                        </div>
+                        
+                        <div class="curriculum-feature">
+                            <i class="fas fa-university"></i>
+                            <h4>University Preparation</h4>
+                            <p>Direct pathway to Ugandan universities and higher education institutions.</p>
+                        </div>
+                        
+                        <div class="curriculum-feature">
+                            <i class="fas fa-flag"></i>
+                            <h4>National Alignment</h4>
+                            <p>Aligned with national educational goals and development priorities.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="blended-content" class="curriculum-content">
+                    <h2>Blended Curriculum Approach</h2>
+                    <p>Our unique blended approach combines the best of both Cambridge and UNEB curricula, offering students a comprehensive education that prepares them for both local and global opportunities. This innovative approach gives students the flexibility to pursue higher education anywhere in the world while maintaining strong connections to their cultural roots.</p>
+                    
+                    <div class="curriculum-features">
+                        <div class="curriculum-feature">
+                            <i class="fas fa-balance-scale"></i>
+                            <h4>Balanced Education</h4>
+                            <p>Combines international standards with local cultural context for a well-rounded education.</p>
+                        </div>
+                        
+                        <div class="curriculum-feature">
+                            <i class="fas fa-door-open"></i>
+                            <h4>Multiple Pathways</h4>
+                            <p>Students can pursue higher education locally or internationally with equal preparedness.</p>
+                        </div>
+                        
+                        <div class="curriculum-feature">
+                            <i class="fas fa-user-graduate"></i>
+                            <h4>Competitive Advantage</h4>
+                            <p>Graduates are equipped to compete effectively in both local and global markets.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- News & Events Page -->
+    <div id="news-page" class="page-container">
+        <section class="news-hero">
+            <div class="container">
+                <h1>News & Events</h1>
+                <p>Stay updated with the latest happenings at Glory Education Centre</p>
+            </div>
+        </section>
+
+        <section class="news">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Latest Updates</h2>
+                    <p>Discover what's happening in our vibrant school community</p>
+                </div>
+                
+                <div class="news-grid">
+                    <div class="news-card">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80" alt="Science fair with students presenting projects">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span><i class="far fa-calendar"></i> April 15, 2023</span>
+                                <span><i class="far fa-folder"></i> Events</span>
+                            </div>
+                            <h3>Annual Science Fair Showcases Student Innovation</h3>
+                            <p>Our students demonstrated remarkable creativity and scientific thinking at the annual science fair, with projects ranging from renewable energy solutions to medical innovations.</p>
+                            <a href="#" class="btn btn-outline">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Sports day with students competing">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span><i class="far fa-calendar"></i> March 28, 2023</span>
+                                <span><i class="far fa-folder"></i> Sports</span>
+                            </div>
+                            <h3>Inter-House Sports Competition Champions Crowned</h3>
+                            <p>The annual inter-house sports competition concluded with exciting finals in track and field events, promoting teamwork, discipline, and healthy competition among students.</p>
+                            <a href="#" class="btn btn-outline">Read More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="news-card">
+                        <div class="news-img">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Graduation ceremony with students in gowns">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span><i class="far fa-calendar"></i> February 10, 2023</span>
+                                <span><i class="far fa-folder"></i> Academics</span>
+                            </div>
+                            <h3>Class of 2023 Graduation Ceremony</h3>
+                            <p>We celebrated the graduation of our senior class with a ceremony honoring their achievements and wishing them success in their future endeavors at universities worldwide.</p>
+                            <a href="#" class="btn btn-outline">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page-container">
+        <section class="contact-hero">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Get in touch with Glory Education Centre</p>
+            </div>
+        </section>
+
+        <section class="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Get In Touch</h2>
+                    <p>Reach out to us for more information or to schedule a visit</p>
+                </div>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p>We'd love to hear from you. Reach out to schedule a tour, learn more about our programs, or ask any questions.</p>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Visit Our Campus</h4>
+                                <p>123 Education Road, Knowledge City, Kampala, Uganda</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+256 712 345 678<br>+256 789 012 345</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>info@gloryeducation.ac.ug<br>admissions@gloryeducation.ac.ug</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4>Office Hours</h4>
+                                <p>Monday - Friday: 8:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h3>Send Us a Message</h3>
+                        <form id="enquiryForm">
+                            <input type="text" placeholder="Your Name" required aria-label="Your name">
+                            <input type="email" placeholder="Your Email" required aria-label="Your email">
+                            <input type="tel" placeholder="Phone Number" aria-label="Phone number">
+                            <select required aria-label="Program of interest">
+                                <option value="" disabled selected>Select Program of Interest</option>
+                                <option value="early-childhood">Early Childhood Education</option>
+                                <option value="primary">Primary School Program</option>
+                                <option value="secondary">Secondary School Program</option>
+                                <option value="other">Other Inquiry</option>
+                            </select>
+                            <textarea placeholder="Your Message" required aria-label="Your message"></textarea>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <!-- In a real implementation, you would embed a Google Maps iframe here -->
+                    <div style="width: 100%; height: clamp(300px, 60vw, 500px); background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; color: #aaa; border-radius: var(--radius);">
+                        <div style="text-align: center; padding: 20px;">
+                            <i class="fas fa-map-marked-alt fa-4x" style="margin-bottom: 20px; background: linear-gradient(to right, var(--primary-light), var(--primary-lighter)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                            <h3 style="color: white; margin-bottom: 15px;">Interactive Map Location</h3>
+                            <p>In the live website, this would display an interactive Google Map with our location</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Glory<span>Education</span></div>
+                    <p>Committed to providing quality education that empowers students to achieve their dreams and contribute positively to society through innovative teaching and holistic development.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+                        <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+                        <li><a href="#" onclick="showPage('programs'); return false;">Programs</a></li>
+                        <li><a href="#" onclick="showPage('curriculum'); return false;">Curriculum</a></li>
+                        <li><a href="#" onclick="showPage('news'); return false;">News & Events</a></li>
+                        <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to our newsletter for updates on events, admissions, and educational insights.</p>
+                    <form id="newsletterForm">
+                        <input type="email" placeholder="Your Email" required aria-label="Email for newsletter">
+                        <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Glory Education Centre. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary-light);"></i> for educational excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Background slideshow
+        const slides = document.querySelectorAll('.slideshow-slide');
+        let currentSlide = 0;
+        
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        
+        // Change slide every 6 seconds
+        let slideshowInterval = setInterval(nextSlide, 6000);
+        
+        // Pause slideshow on hover for better mobile experience
+        const slideshowContainer = document.querySelector('.slideshow-container');
+        slideshowContainer.addEventListener('mouseenter', () => {
+            clearInterval(slideshowInterval);
+        });
+        
+        slideshowContainer.addEventListener('mouseleave', () => {
+            slideshowInterval = setInterval(nextSlide, 6000);
+        });
+        
+        // Initialize slideshow
+        nextSlide();
+
+        // Page navigation function
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-container').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show the selected page
+            const selectedPage = document.getElementById(`${pageId}-page`);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+            }
+            
+            // Add active class to the clicked nav link
+            const clickedLink = Array.from(document.querySelectorAll('.nav-links a')).find(link => {
+                return link.textContent.toLowerCase().includes(pageId) || 
+                       (pageId === 'home' && link.textContent === 'Home');
+            });
+            
+            if (clickedLink) {
+                clickedLink.classList.add('active');
+            }
+            
+            // Scroll to top of page
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            // Close mobile menu if open
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Curriculum tab switching
+        const curriculumTabs = document.querySelectorAll('.curriculum-tab');
+        const curriculumContents = document.querySelectorAll('.curriculum-content');
+        
+        curriculumTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const curriculumId = tab.getAttribute('data-curriculum');
+                
+                // Update active tab
+                curriculumTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Update active content
+                curriculumContents.forEach(content => content.classList.remove('active'));
+                document.getElementById(`${curriculumId}-content`).classList.add('active');
+            });
+        });
+
+        // Animated counter for stats
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target;
+                    const target = parseInt(statNumber.getAttribute('data-count'));
+                    let current = 0;
+                    const increment = target / 50;
+                    
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            statNumber.textContent = target;
+                            clearInterval(timer);
+                        } else {
+                            statNumber.textContent = Math.floor(current);
+                        }
+                    }, 30);
+                    
+                    observer.unobserve(statNumber);
+                }
+            });
+        }, observerOptions);
+        
+        statNumbers.forEach(stat => observer.observe(stat));
+
+        // Form submission
+        document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your enquiry! We will contact you soon.');
+            this.reset();
+        });
+
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You will receive our newsletter soon.`);
+            this.reset();
+        });
+
+        // Touch device optimizations
+        const isTouchDevice = () => {
+            return (('ontouchstart' in window) ||
+               (navigator.maxTouchPoints > 0) ||
+               (navigator.msMaxTouchPoints > 0));
+        };
+
+        if (isTouchDevice()) {
+            // Add touch feedback for cards
+            document.querySelectorAll('.quick-link-card, .program-card, .news-card').forEach(card => {
+                card.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                card.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+            });
+        }
+
+        // Keyboard navigation for quick link cards
+        document.querySelectorAll('.quick-link-card').forEach(card => {
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    const page = card.getAttribute('onclick').match(/showPage\('(\w+)'\)/)[1];
+                    showPage(page);
+                }
+            });
+        });
+
+        // Load animation for elements
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.quick-link-card, .program-card, .news-card, .curriculum-feature, .mission-card, .vision-card');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        // Set initial state for animated elements
+        document.querySelectorAll('.quick-link-card, .program-card, .news-card, .curriculum-feature, .mission-card, .vision-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        });
+
+        // Run animation on scroll
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Run once on load
+        window.addEventListener('load', () => {
+            animateOnScroll();
+            
+            // Check for reduced motion preference
+            const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (!mediaQuery || mediaQuery.matches) {
+                // Disable animations for users who prefer reduced motion
+                document.querySelectorAll('*').forEach(el => {
+                    el.style.animation = 'none';
+                    el.style.transition = 'none';
+                });
+            }
+        });
+
+        // Handle window resize
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                // Close mobile menu on landscape/portrait change
+                if (window.innerWidth > 992 && navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    document.body.style.overflow = '';
+                }
+            }, 250);
+        });
+    </script>
+</body>
+</html>
